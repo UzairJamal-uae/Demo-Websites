@@ -1,5 +1,26 @@
 import { motion } from "motion/react";
 import { User, Shield, Truck, Clock, CheckCircle2, Star, FileText, Package, ChevronRight } from "lucide-react";
+import emailjs from "@emailjs/browser";
+
+const sendCarrier = (e: any) => {
+  e.preventDefault();
+
+  emailjs
+    .sendForm(
+      "service_tonqqla",
+      "template_gbvilkc",
+      e.target,
+      "-k1KifsCY3MO5ZaMv"
+    )
+    .then(() => {
+      alert("Application submitted successfully!");
+      e.target.reset();
+    })
+    .catch((error) => {
+      console.log(error);
+      alert("Failed to submit application.");
+    });
+};
 
 const PortalCarrier = () => {
   return (
@@ -99,28 +120,40 @@ const PortalCarrier = () => {
              <h3 className="text-2xl font-black mb-10 flex items-center gap-3">
                 <Truck className="text-primary" /> Application Form
              </h3>
-             <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+             <form className="space-y-6" onSubmit={sendCarrier}>
                 <div className="space-y-2">
                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Company Name *</label>
-                   <input type="text" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
+                   <input
+type="text"
+name="company"
+required className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">MC Number *</label>
-                    <input type="text" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
+                    <input
+type="text"
+name="mc"
+required className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">DOT Number *</label>
-                    <input type="text" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
+                    <input
+type="text"
+name="dot"
+required className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
                   </div>
                 </div>
                 <div className="space-y-2">
                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Contact Email *</label>
-                   <input type="email" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
+                   <input
+type="email"
+name="email"
+required className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-bold" />
                 </div>
                 <div className="space-y-2">
                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Equipment Type</label>
-                   <select className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-black">
+                   <select name="equipment" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white outline-none transition-all font-black">
                      <option>Flatbed</option>
                      <option>Box Truck</option>
                      <option>Cargo Van</option>
@@ -129,7 +162,7 @@ const PortalCarrier = () => {
                    </select>
                 </div>
                 <div className="pt-4">
-                   <button className="w-full bg-primary text-white py-5 rounded-2xl font-black text-xl shadow-xl hover:bg-slate-800 transition-all active:scale-[0.98]">
+                   <button type="submit" className="w-full bg-primary text-white py-5 rounded-2xl font-black text-xl shadow-xl hover:bg-slate-800 transition-all active:scale-[0.98]">
                       START ONBOARDING
                    </button>
                    <p className="text-[10px] text-center text-slate-400 mt-6 font-bold uppercase tracking-tighter">
