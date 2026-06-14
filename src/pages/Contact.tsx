@@ -1,7 +1,27 @@
 import { motion } from "motion/react";
 import { Phone, Mail, Clock, MapPin, Shield, MessageSquare } from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 const Contact = () => {
+  const sendEmail = (e: any) => {
+  e.preventDefault();
+
+  emailjs
+    .sendForm(
+      "service_tonqqla",
+      "template_0e8zjfk",
+      e.target,
+      "-k1KifsCY3MO5ZaMv"
+    )
+    .then(() => {
+      alert("Message sent successfully!");
+      e.target.reset();
+    })
+    .catch((error) => {
+      console.log(error);
+      alert("Failed to send message.");
+    });
+};
   return (
     <div className="pt-24 min-h-screen bg-white">
       {/* Hero Header */}
@@ -96,16 +116,9 @@ const Contact = () => {
               <h2 className="text-3xl font-black text-primary">Send a Message</h2>
             </div>
             <form
-  name="contact"
-  method="POST"
-  data-netlify="true"
+  onSubmit={sendEmail}
   className="space-y-6"
 >
-  <input
-  type="hidden"
-  name="form-name"
-  value="contact"
-/>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-xs font-black text-slate-600 uppercase tracking-wider ml-1">Name</label>
