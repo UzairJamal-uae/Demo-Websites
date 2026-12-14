@@ -95,7 +95,7 @@ const Contact = () => {
                <div className="grid grid-cols-2 gap-4 mt-8">
                   <div className="bg-white p-4 rounded-2xl border border-slate-200">
                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">MC Number</p>
-                     <p className="font-black text-primary text-sm mt-1">1820689</p>
+                     <p className="font-black text-primary text-sm mt-1">94593467</p>
                   </div>
                   <div className="bg-white p-4 rounded-2xl border border-slate-200">
                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">DOT Number</p>

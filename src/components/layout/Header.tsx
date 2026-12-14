@@ -59,7 +59,10 @@ export const Header = () => {
           <Link to="/quote" className="bg-primary text-white px-8 py-2.5 rounded-xl text-sm font-black hover:bg-[#2a3d6a] transition-all shadow-lg hover:shadow-primary/20 active:scale-95">
             Request a Load
           </Link>
-          <Link to="/portal/carrier" className="bg-accent text-white px-8 py-2.5 rounded-xl text-sm font-black hover:bg-[#dc2626] transition-all shadow-lg hover:shadow-accent/20 active:scale-95">
+          {/*<Link to="/portal/carrier" className="bg-accent text-white px-8 py-2.5 rounded-xl text-sm font-black hover:bg-[#dc2626] transition-all shadow-lg hover:shadow-accent/20 active:scale-95">
+            Join Network
+          </Link>*/}
+          <Link to="/contact" className="bg-accent text-white px-8 py-2.5 rounded-xl text-sm font-black hover:bg-[#dc2626] transition-all shadow-lg hover:shadow-accent/20 active:scale-95">
             Join Network
           </Link>
         </div>

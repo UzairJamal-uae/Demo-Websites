@@ -83,7 +83,7 @@ export const Footer = () => {
                 ))}
              </div>
              <div className="space-y-2 opacity-50">
-               <p className="text-[10px] font-bold tracking-widest uppercase">MC# 1820689</p>
+               <p className="text-[10px] font-bold tracking-widest uppercase">MC# 94593467</p>
                <p className="text-[10px] font-bold tracking-widest uppercase">DOT# 4575688</p>
              </div>
           </div>
